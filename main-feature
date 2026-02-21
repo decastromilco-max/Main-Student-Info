@@ -1,40 +1,41 @@
-import java.util.Scanner;
-import java.util.List;
+    import java.util.Scanner;
+    import java.util.List;
 
-public class Main {
-    public static void main(String[] args) {
-        Repository repo = new Repository();
-        Scanner sc = new Scanner(System.in);
+    public class Main {
+        public static void main(String[] args) {
+            Repository repo = new Repository();
+            Scanner sc = new Scanner(System.in);
 
-        System.out.println("--- STUDENT SYSTEM: SINGLE DATA ENTRY ---");
+            System.out.println("--- STUDENT SYSTEM: SINGLE DATA ENTRY ---");
 
-        
-        Student.Builder builder = new Student.Builder();
 
-        System.out.print("Student Number: "); builder.setStudentNumber(Integer.parseInt(sc.nextLine()));
-        System.out.print("First Name: ");     builder.setFirstName(sc.nextLine());
-        System.out.print("Middle Name: ");    builder.setMiddleName(sc.nextLine());
-        System.out.print("Last Name: ");      builder.setLastName(sc.nextLine());
-        System.out.print("Age: ");             builder.setAge(Integer.parseInt(sc.nextLine()));
-        System.out.print("Course: ");          builder.setCourse(sc.nextLine());
-        System.out.print("Year Level: ");      builder.setYearLevel(Integer.parseInt(sc.nextLine()));
-        System.out.print("Email: ");           builder.setEmail(sc.nextLine());
-        System.out.print("GPA: ");             builder.setGpa(Double.parseDouble(sc.nextLine()));
-        System.out.print("Birth Year: ");      builder.setBirthYear(Integer.parseInt(sc.nextLine()));
+            Student.Builder builder = new Student.Builder();
 
-        // Build and add the single student to the database
-        repo.addStudent(builder.build());
+            System.out.print("Student Number: "); builder.setStudentNumber(Integer.parseInt(sc.nextLine()));
+            System.out.print("First Name: ");     builder.setFirstName(sc.nextLine());
+            System.out.print("Middle Name: ");    builder.setMiddleName(sc.nextLine());
+            System.out.print("Last Name: ");      builder.setLastName(sc.nextLine());
+            System.out.print("Age: ");             builder.setAge(Integer.parseInt(sc.nextLine()));
+            System.out.print("Course: ");          builder.setCourse(sc.nextLine());
+            System.out.print("Year Level: ");      builder.setYearLevel(Integer.parseInt(sc.nextLine()));
+            System.out.print("Email: ");           builder.setEmail(sc.nextLine());
+            System.out.print("GPA: ");             builder.setGpa(Double.parseDouble(sc.nextLine()));
+            System.out.print("Birth Year: ");      builder.setBirthYear(Integer.parseInt(sc.nextLine()));
 
-        System.out.println("\n--- GENERATING MASTER LIST ---");
-        List<Student> masterList = repo.getAllStudents();
-        System.out.printf("%-15s %-25s %-15s %-5s%n", "ID", "NAME", "COURSE", "GPA");
+            // Build and add the single student to the database
+            repo.addStudent(builder.build());
 
-        for (Student s : masterList) {
-            String fullName = s.getLastName() + ", " + s.getFirstName();
-            System.out.printf("%-15d %-25s %-15s %-5.2f%n",
-                    s.getStudentNumber(), fullName, s.getCourse(), s.getGpa());
+            System.out.println("\n--- GENERATING MASTER LIST ---");
+            List<Student> masterList = repo.getAllStudents();
+            System.out.printf("%-10s %-25s %-5s %-10s %-5s %-25s %-6s %-10s%n",
+                    "ID", "NAME", "AGE", "COURSE", "YR", "EMAIL", "GPA", "BIRTH");
+
+            for (Student s : masterList) {
+                String fullName = s.getLastName() + ", " + s.getFirstName() + " " + s.getMiddleName();
+                System.out.printf("%-10d %-25s %-5d %-10s %-5d %-25s %-5.2f %-10d%n",
+                        s.getStudentNumber(), fullName, s.getAge(), s.getCourse(), s.getYearLevel(), s.getEmail(), s.getGpa(), s.getBirthYear());
+            }
+
+            sc.close();
         }
-
-        sc.close();
     }
-}
